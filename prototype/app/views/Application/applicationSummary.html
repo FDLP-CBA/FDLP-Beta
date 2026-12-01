@@ -95,32 +95,46 @@
 
 
 
-<!-- Placeholder-->
-<p>---------------------------------------------------------------------------------------------------------------</p>
-<p>Check your details and photographs before submitting.</p>
+
+
 <p>Staff will review the evidence and verify your application. This is not approval.</p>
 
-<div class="govuk-form-group">
-  <fieldset class="govuk-fieldset">
+<form id="application-summary-form">
+ <div class="govuk-form-group">
+  <fieldset class="govuk-fieldset" aria-describedby="confirmation-error">
+    <legend class="govuk-fieldset__legend govuk-fieldset_legend--s">
+      Confirm your details
+    </legend>
+
+    <p class="govuk-error-message" id="confirmation-error" hidden>
+      <span class="govuk-visually-hidden">Error:</span>
+      Confirm your details before submitting
+    </p>
+
     <div class="govuk-radios" data-module="govuk-radios">
       <div class="govuk-radios__item">
-        <input class="govuk-radios__input" id="whereDoYouLive" name="whereDoYouLive" type="radio" value="england">
-        <label class="govuk-label govuk-radios__label" for="whereDoYouLive">
+        <input class="govuk-radios__input" id="confirm-details" name="confirmDetails" type="radio" value="confirmed">
+        <label class="govuk-label govuk-radios__label" for="confirm-details">
           I can confirm these details are correct.
         </label>
       </div>
+     </div>
   </fieldset>
-</div>
+ </div>
 
-<button
+
+
+    <button
        type="submit"
        class="govuk-button"
        data-module="govuk-button">
        Submit Application
     </button>
+  </form>
 
 
-    <script src ="/public/javascripts/storage.js" defer></script>
+ <script src ="/public/javascripts/submitApplication.js" defer></script>
+ <script src ="/public/javascripts/storage.js" defer></script>
 
 
 
