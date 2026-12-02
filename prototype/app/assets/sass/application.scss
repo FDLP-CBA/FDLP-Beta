@@ -113,3 +113,9 @@
 #upload-error-summary[hidden] {
   display: none !important;
 }
+.app-portal-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}

@@ -87,3 +87,13 @@ function saveField(){
             if (element) element.textContent = value || 'Not provided'
         }
     }
+
+    const applicantNameHeading = document.querySelector('[data-applicant-name]')
+    if (applicantNameHeading){
+        const applicantName = getApplication().name
+        
+        if (applicantName){
+            applicantNameHeading.textContent = applicantName
+            applicantNameHeading.hidden = false
+        }
+    }
