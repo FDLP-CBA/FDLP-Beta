@@ -89,7 +89,7 @@
         </div>
       </div>
 
-      <form id="installation-evidence-form" method="post" enctype="multipart/form-data">
+      <form id="installation-evidence-form" method="post" enctype="multipart/form-data" data-application-reference="98393749FDL-PCBA">
         {{ govukFileUpload({
           id: "installation-evidence",
           name: "installationEvidence",
@@ -99,8 +99,9 @@
             classes: "govuk-label--m"
           },
           hint: {
-            text: "Accepted file types: JPEG, PNG or PDF."
+            text: "Select one or more files. Accepted file types: JPEG, PNG or PDF."
           },
+          multiple: true,
           formGroup: {
             afterInput: {
               html: '<p id="installation-evidence-error" class="govuk-error-message" hidden><span class="govuk-visually-hidden">Error:</span> <span id="installation-evidence-error-text"></span></p>'
@@ -112,10 +113,7 @@
           }
         }) }}
 
-        <p id="selected-evidence-file" class="govuk-body installer-evidence-selected-file" aria-live="polite" hidden>
-          <span id="selected-evidence-file-name"></span>
-          <button type="button" id="remove-evidence-file" class="govuk-link installer-evidence-remove" aria-label="Remove selected file" hidden>Remove</button>
-        </p>
+        <ul id="selected-evidence-files" class="govuk-list installer-evidence-file-list" aria-live="polite" hidden></ul>
 
         <p class="govuk-body">If government staff need more information, we will contact you via this portal.</p>
 

@@ -4,6 +4,7 @@
 
 {% set sampleApplications = [
   {
+    key: "98393749FDL-PCBA",
     reference: "98393749FDL PCBA",
     applicant: "Alex Morgan",
     address: ["24 Example Street", "Birmingham", "BD3 1EV"],
@@ -13,6 +14,7 @@
     nextStepUrl: "/installer-portal/upload-evidence?application=98393749FDL-PCBA"
   },
   {
+    key: "12345678FDL-PCBA",
     reference: "12345678FDL PCBA",
     applicant: "Ernest von Grant",
     address: ["42 Kilowatt Lane", "Birmingham", "B12 4EV"],
@@ -22,6 +24,7 @@
     nextStepUrl: ""
   },
   {
+    key: "00000007FDL-PCBA",
     reference: "00000007FDL PCBA",
     applicant: "Tesla DeCharger",
     address: ["7 Charging Point Crescent", "Manchester", "M14 6EV"],
@@ -39,21 +42,10 @@
 {% endblock %}
 
 {% block header %}
-  {% from "govuk/components/button/macro.njk" import govukButton %}
-
-  <div class="installer-portal-govuk-header">
-    {{ govukHeader({
-      homepageUrl: "/",
-      productName: serviceName
-    }) }}
-
-    {{ govukButton({
-      text: "Sign out",
-      href: "/Sign-In/SignInCentral",
-      id: "installer-sign-out",
-      classes: "govuk-button--secondary installer-homepage-sign-out"
-    }) }}
-  </div>
+  {{ govukHeader({
+    homepageUrl: "/",
+    productName: serviceName
+  }) }}
 
   <div class="installer-portal-subheader">
     <div class="govuk-width-container">
@@ -67,10 +59,21 @@
       </div>
     </div>
   </div>
-  <script src="/public/javascripts/installerSignOut.js" defer></script>
+  <script src="/public/javascripts/portalSignOut.js" defer></script>
 {% endblock %}
 
 {% block containerStart %}
+  {% from "govuk/components/button/macro.njk" import govukButton %}
+
+  <div class="portal-homepage-account-actions">
+    {{ govukButton({
+      text: "Sign out",
+      href: "/Sign-In/SignInCentral",
+      id: "portal-sign-out",
+      classes: "govuk-button--secondary portal-homepage-sign-out"
+    }) }}
+  </div>
+
   <div class="govuk-phase-banner">
     <p class="govuk-phase-banner__content">
       <strong class="govuk-tag govuk-phase-banner__content__tag">Beta</strong>
@@ -110,7 +113,7 @@
           </thead>
           <tbody class="govuk-table__body">
             {% for application in installerApplications %}
-              <tr class="govuk-table__row">
+              <tr class="govuk-table__row" data-installer-application-row data-application-reference="{{ application.key }}">
                 <th scope="row" class="govuk-table__header">
                   {{ application.reference }}
                 </th>
@@ -122,10 +125,10 @@
                 </td>
                 <td class="govuk-table__cell">
                   <span class="govuk-task-list__status">
-                    <strong class="govuk-tag {{ application.statusClass }}">{{ application.status }}</strong>
+                    <strong class="govuk-tag {{ application.statusClass }}" data-application-status>{{ application.status }}</strong>
                   </span>
                 </td>
-                <td class="govuk-table__cell">
+                <td class="govuk-table__cell" data-application-next-step>
                   {% if application.nextStepUrl and application.nextStep %}
                     <a class="govuk-link" href="{{ application.nextStepUrl }}" aria-label="{{ application.nextStep }} for application {{ application.reference }}">
                       {{ application.nextStep }}
@@ -142,6 +145,7 @@
       </div>
     </div>
   </div>
+  <script src="/public/javascripts/installerHomepage.js" defer></script>
 {% endblock %}
 
 {% block govukFooter %}

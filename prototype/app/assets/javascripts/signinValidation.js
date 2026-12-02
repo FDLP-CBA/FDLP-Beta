@@ -29,7 +29,7 @@ loginForm.addEventListener('submit', function(event) {
 
     if (account){
         localStorage.setItem('demoEmail', account.email)
-        window.location.assign(loginForm.dataset.successUrl || '/installer-portal/installer-homepage')
+        window.location.assign(loginForm.dataset.successUrl || '/Sign-In/SignInCentral')
 
     }else{
         errorAlert.hidden = false
