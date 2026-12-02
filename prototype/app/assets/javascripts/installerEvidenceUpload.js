@@ -8,11 +8,10 @@ if (form) {
   const errorSummaryLink = document.getElementById('upload-error-link')
   const fieldError = document.getElementById('installation-evidence-error')
   const fieldErrorText = document.getElementById('installation-evidence-error-text')
-  const selectedFileRow = document.getElementById('selected-evidence-file')
-  const selectedFileName = document.getElementById('selected-evidence-file-name')
-  const removeFileButton = document.getElementById('remove-evidence-file')
+  const selectedFilesList = document.getElementById('selected-evidence-files')
   const allowedExtensions = ['.jpg', '.jpeg', '.png', '.pdf']
   const allowedMimeTypes = ['image/jpeg', 'image/png', 'application/pdf']
+  const submittedApplicationsStorageKey = 'installerEvidenceSubmittedApplications'
 
   const clearError = () => {
     formGroup.classList.remove('govuk-form-group--error')
@@ -31,54 +30,91 @@ if (form) {
     errorSummary.focus()
   }
 
-  const clearSelectedFile = () => {
-    fileInput.value = ''
-    selectedFileName.textContent = ''
-    selectedFileRow.hidden = true
-    removeFileButton.hidden = true
-    removeFileButton.setAttribute('aria-label', 'Remove selected file')
+  const removeSelectedFile = (fileIndex) => {
+    const currentFiles = Array.from(fileInput.files || [])
+    const updatedFiles = new DataTransfer()
+
+    currentFiles.forEach((file, index) => {
+      if (index !== fileIndex) {
+        updatedFiles.items.add(file)
+      }
+    })
+
+    fileInput.files = updatedFiles.files
+    clearError()
+    renderSelectedFiles()
+    fileInput.focus()
+  }
+
+  const renderSelectedFiles = () => {
+    selectedFilesList.replaceChildren()
+    const files = Array.from(fileInput.files || [])
+    selectedFilesList.hidden = files.length === 0
+
+    files.forEach((file, index) => {
+      const row = document.createElement('li')
+      row.className = 'installer-evidence-file'
+
+      const fileName = document.createElement('span')
+      fileName.className = 'installer-evidence-file__name'
+      fileName.textContent = file.name
+
+      const removeButton = document.createElement('button')
+      removeButton.type = 'button'
+      removeButton.className = 'govuk-button govuk-button--warning installer-evidence-remove'
+      removeButton.dataset.module = 'govuk-button'
+      removeButton.setAttribute('aria-label', `Remove ${file.name}`)
+      removeButton.textContent = 'Remove'
+      removeButton.addEventListener('click', () => removeSelectedFile(index))
+
+      row.append(fileName, removeButton)
+      selectedFilesList.append(row)
+    })
   }
 
   fileInput.addEventListener('change', () => {
     clearError()
-
-    const file = fileInput.files[0]
-    if (file) {
-      selectedFileName.textContent = file.name
-      selectedFileRow.hidden = false
-      removeFileButton.hidden = false
-      removeFileButton.setAttribute('aria-label', `Remove ${file.name}`)
-    } else {
-      clearSelectedFile()
-    }
-  })
-
-  removeFileButton.addEventListener('click', () => {
-    clearSelectedFile()
-    clearError()
-    fileInput.focus()
+    renderSelectedFiles()
   })
 
   form.addEventListener('submit', (event) => {
     event.preventDefault()
     clearError()
 
-    const file = fileInput.files[0]
-    if (!file) {
-      showError('Select an installation evidence file to upload')
+    const files = Array.from(fileInput.files || [])
+    if (files.length === 0) {
+      showError('Select at least one installation evidence file to upload')
       return
     }
 
-    const extension = file.name.slice(file.name.lastIndexOf('.')).toLowerCase()
-    const extensionIsAllowed = allowedExtensions.includes(extension)
-    const mimeTypeIsAllowed = !file.type || allowedMimeTypes.includes(file.type)
+    const hasUnsupportedFile = files.some((file) => {
+      const extension = file.name.slice(file.name.lastIndexOf('.')).toLowerCase()
+      const extensionIsAllowed = allowedExtensions.includes(extension)
+      const mimeTypeIsAllowed = !file.type || allowedMimeTypes.includes(file.type)
+      return !extensionIsAllowed || !mimeTypeIsAllowed
+    })
 
-    if (!extensionIsAllowed || !mimeTypeIsAllowed) {
-      showError('The file must be a JPEG, PNG or PDF')
-      clearSelectedFile()
+    if (hasUnsupportedFile) {
+      showError('Each file must be a JPEG, PNG or PDF. Remove any unsupported files before continuing.')
       return
     }
 
-    window.location.assign('/installer-portal/evidence-submitted?application=98393749FDL-PCBA')
+    const applicationReference = form.dataset.applicationReference
+    if (applicationReference) {
+      try {
+        const savedReferences = JSON.parse(localStorage.getItem(submittedApplicationsStorageKey) || '[]')
+        const submittedReferences = Array.isArray(savedReferences) ? savedReferences : []
+
+        if (!submittedReferences.includes(applicationReference)) {
+          submittedReferences.push(applicationReference)
+        }
+
+        localStorage.setItem(submittedApplicationsStorageKey, JSON.stringify(submittedReferences))
+      } catch (error) {
+        // The prototype can still show the confirmation page if storage is unavailable.
+      }
+    }
+
+    window.location.assign(`/installer-portal/evidence-submitted?application=${encodeURIComponent(applicationReference || '')}`)
   })
 }

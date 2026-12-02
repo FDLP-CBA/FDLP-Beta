@@ -1,48 +1,47 @@
-
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  Government Portal Homepage - EV Grant Service
+Government Portal Homepage - EV Grant Service
 {% endblock %}
 
 {% block header %}
-  {{ govukHeader({
-    homepageUrl: "/",
-    serviceName: "EV Grant Service",
-    serviceUrl: "/government-portal"
-  }) }}
+{{ govukHeader({
+homepageUrl: "/",
+serviceName: "EV Grant Service",
+serviceUrl: "/government-portal"
+}) }}
 {% endblock %}
 
 {% block beforeContent %}
 
-  <div class="govuk-width-container">
-    <div class="govuk-grid-row">
-      <div class="govuk-grid-column-two-thirds">
-        <p class="govuk-body-s govuk-!-margin-top-2">
-          <strong>EV Grant Service</strong>
-        </p>
-      </div>
-      <div class="govuk-grid-column-one-third">
-        <p class="govuk-body-s govuk-!-text-align-right govuk-!-margin-top-2">
-          Government Officer
-        </p>
-      </div>
+<div class="govuk-width-container">
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <p class="govuk-body-s govuk-!-margin-top-2">
+        <strong>EV Grant Service</strong>
+      </p>
+    </div>
+    <div class="govuk-grid-column-one-third">
+      <p class="govuk-body-s govuk-!-text-align-right govuk-!-margin-top-2">
+        Government Officer
+      </p>
     </div>
   </div>
+</div>
 
-  {{ govukPhaseBanner({
-    tag: {
-      text: "Alpha"
-    },
-    html: 'This is a new service – your
-    <a class="govuk-link" href="#">feedback</a>
-    will help us to improve it.'
-  }) }}
+{{ govukPhaseBanner({
+tag: {
+text: "Beta"
+},
+html: 'This is a new service – your
+<a class="govuk-link" href="#">feedback</a>
+will help us to improve it.'
+}) }}
 
-  {{ govukBackLink({
-    text: "Back",
-    href: "javascript:history.back()"
-  }) }}
+{{ govukBackLink({
+text: "Back",
+href: "javascript:history.back()"
+}) }}
 
 {% endblock %}
 
