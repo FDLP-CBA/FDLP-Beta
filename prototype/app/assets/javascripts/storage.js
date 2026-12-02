@@ -36,12 +36,13 @@ function saveField(){
   document.addEventListener('input', saveField)
   
   // Find photo input
-  document.querySelector('#photo-upload-1')?.addEventListener('change', async event => {
-    const application = getApplication()
+  let photoReadVersion = 0
 
+  document.querySelector('#photo-upload-1')?.addEventListener('change', async event => {
+    const version = ++photoReadVersion
     const files = Array.from(event.target.files || [])
 
-    application.photos = await Promise.all(files.map(file => new Promise ((resolve, reject) => {
+    const photos = await Promise.all(files.map(file => new Promise ((resolve, reject) => {
         const reader = new FileReader()
 
         reader.onload = () => resolve({
@@ -55,6 +56,10 @@ function saveField(){
         reader.readAsDataURL(file)
     })))
 
+    if (version !== photoReadVersion) return
+
+    const application = getApplication()
+    application.photos = photos
     saveApplication(application)
     })
 

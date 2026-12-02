@@ -49,9 +49,20 @@ if (photoForm){
 
     const photo = document.getElementById('photo-upload-1')
     const error = document.getElementById('photo-error')
+    const removePhoto = document.getElementById('remove-photo')
+    const removePhotoControl = document.getElementById('remove-photo-control')
+
+    removePhotoControl.hidden = photo.files.length === 0
 
     photo.addEventListener('change', () => {
-        error.hidden = photo.files.length > 0
+        removePhotoControl.hidden = photo.files.length === 0
+        error.hidden = true
+    })
+
+    removePhoto.addEventListener('click', () => {
+        photo.value = ''
+        photo.dispatchEvent(new Event('change', { bubbles: true }))
+        photo.focus()
     })
 
     photoForm.addEventListener('submit', event => {

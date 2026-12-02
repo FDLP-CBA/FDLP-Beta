@@ -3,6 +3,7 @@
 // https://prototype-kit.service.gov.uk/create-routes/
 //
 
+const { randomInt } = require('node:crypto')
 const govukPrototypeKit = require('govuk-prototype-kit')
 const router = govukPrototypeKit.requests.setupRouter()
 
@@ -34,6 +35,23 @@ router.post('/EligibilityCheck/check-result', (req, res) => {
 
 
 
+router.post('/Application/submit', (req, res) => {
+  if (req.body.confirmDetails !== 'confirmed') {
+    return res.redirect('/Application/applicationSummary')
+  }
+
+  Object.assign(req.session.data, {
+    selectedInstaller: '',
+    installerCode: '',
+    generatedInstallerCode: '',
+    installerChosen: false,
+    installationAgreements: [],
+    installationConfirmed: false
+  })
+
+  return res.redirect('/application-portal/dashboard')
+})
+
 router.post('/application-portal/choose-installer', (req, res) => {
   const installer = (req.body.selectedInstaller || '').trim()
 
@@ -45,6 +63,7 @@ router.post('/application-portal/choose-installer', (req, res) => {
 
   // A submitted selection needs its code confirming.
   req.session.data.installerCode = ''
+  req.session.data.generatedInstallerCode = `${randomInt(100000, 1000000)}fdlp`
   req.session.data.installerChosen = false
 
 // Reset the installation confirmations.
@@ -63,7 +82,9 @@ router.post('/application-portal/installer-code', (req, res) => {
   const code = (req.body.installerCode || '').trim()
 
   if (!code) {
-    return res.redirect('/application-portal/installer-code')
+    return res.render('application-portal/installer-code', {
+      installerCodeError: 'Enter your installer code'
+    })
   }
 
   req.session.data.installerCode = code

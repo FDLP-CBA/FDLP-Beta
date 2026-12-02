@@ -49,25 +49,27 @@
  <dl class="govuk-summary-list">
   <div class="govuk-summary-list__row">
     <dt class="govuk-summary-list__key">
-      Name
+      Name:
     </dt>
     <dd class="govuk-summary-list__value" data-summary="name">
     </dd>
+    <a href = "enterName.html">Change name</a>
   </div>
 
   <div class="govuk-summary-list__row">
     <dt class="govuk-summary-list__key">
-      Contact details
+      Contact details:
     </dt>
     <dd class="govuk-summary-list__value">
       <div> <span data-summary="email"></span></div>
       <div> <span data-summary="phone"></span></div>
     </dd>
+    <a href="enterNumber.html">Change number</a>
   </div>
 
   <div class="govuk-summary-list__row">
     <dt class="govuk-summary-list__key">
-      Address
+      Address:
     </dt>
     <dd class="govuk-summary-list__value">
       <div><span data-summary="address"></span></div>
@@ -76,7 +78,7 @@
 
   <div class="govuk-summary-list__row">
     <dt class="govuk-summary-list__key">
-      Vehicle details
+      Vehicle details:
     </dt>
     <dd class="govuk-summary-list__value" data-summary="registration">
     </dd>
@@ -89,6 +91,7 @@
     </dt>
     <dd class="govuk-summary-list__value" data-summary="photos">
     </dd>
+    <a href="uploadPhotos.html">Change photo</a>
   </div>
  </dl>
 </div>
@@ -99,7 +102,7 @@
 
 <p>Staff will review the evidence and verify your application. This is not approval.</p>
 
-<form id="application-summary-form">
+<form id="application-summary-form" method="post" action="/Application/submit">
  <div class="govuk-form-group">
   <fieldset class="govuk-fieldset" aria-describedby="confirmation-error">
     <legend class="govuk-fieldset__legend govuk-fieldset_legend--s">

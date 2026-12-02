@@ -28,7 +28,7 @@
     items: [
       {
         text: "Home",
-        href: "#"
+        href: "/start-page"
       }
       
     ]
@@ -49,19 +49,26 @@
        <div class="govuk-form-group">
          
          <p id="number-error" class="govuk-error-message" hidden>
-           <span class ="govuk-visually-hidden">Error</span> Enter your number
+           <span class ="govuk-visually-hidden">Error</span> Enter a valid mobile number
          </p>
    
          <input class="govuk-input govuk-!-width-one-half" id="numberEntry" name="Number" type="number">
        </div>
 
+       <div class="govuk-!-margin-bottom-3">
+       <a href="uploadPhotos.html">I do not have a mobile number</a>
+
+       </div>
+
 
        <button
-       type="submit"
-       class="govuk-button"
-       data-module="govuk-button">
-       Continue
-    </button>
+         type="submit"
+         class="govuk-button"
+         data-module="govuk-button">
+         Continue
+       </button>
+
+      
 
     </fieldset>
 </form>

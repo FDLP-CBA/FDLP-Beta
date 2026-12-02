@@ -28,7 +28,7 @@
     items: [
       {
         text: "Home",
-        href: "#"
+        href: "/start-page"
       }
       
     ]
@@ -60,8 +60,8 @@
   <ul class="govuk-list govuk-list--bullet">
     <li>Make sure your parking complies with the road restrictions and signs that apply to the street.</li>
     <li>Ensure the parking is shown in relation to your property. </li>
-    <li>Photographs must be clear and in good lightning. </li> 
-    <li>Do put yourself or others at risk when obtaining your photographs.</li>
+    <li>Photographs must be clear and taken in good lightning. </li> 
+    <li>Do not put yourself or others at risk when obtaining your photographs.</li>
   </ul>
 
 
@@ -98,6 +98,15 @@
     </p>
 
     <input class="govuk-file-upload" id="photo-upload-1" name="photoUpload1" accept=".jpg, .jpeg, .png, images/webp" type="file">
+
+    <div id = "remove-photo-control" hidden>
+      <button type="button"
+              id ="remove-photo"
+              class = "govuk-button govuk-button--warning govuk-!-margin-top-2 govuk-!-margin-bottom-0">
+            Remove file
+          </button>
+
+    </div>  
    </div>
     <p>If staff require more information we will email you outlining what is required.</p>
     

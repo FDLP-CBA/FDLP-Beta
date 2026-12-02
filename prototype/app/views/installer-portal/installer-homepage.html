@@ -83,6 +83,15 @@
     </p>
   </div>
 
+  <div class="portal-homepage-account-actions">
+    {{ govukButton({
+      text: "Sign out",
+      href: "/Sign-In/SignInCentral",
+      id: "portal-sign-out",
+      classes: "govuk-button--secondary portal-homepage-sign-out"
+    }) }}
+  </div>
+
   {{ govukBackLink({
     text: "Back",
     href: "javascript:window.history.back()"

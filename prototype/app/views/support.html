@@ -1,0 +1,65 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Start page template – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block header %}
+  <header>
+    {{govukHeader()}} 
+  </header>
+
+
+<div class="govuk-phase-banner govuk-width-container">
+  <p class="govuk-phase-banner__content">
+    <strong class="govuk-tag govuk-phase-banner__content__tag">
+      Beta
+    </strong>
+    <span class="govuk-phase-banner__text">
+      This is a new service - your <a href="#" class="govuk-link">feedback</a> will help us to improve it.
+    </span>
+  </p>
+</div>
+
+{% endblock %}
+
+{% block content %}
+
+<a href = "javascript:history.back()" class = "govuk-back-link">Back</a>
+
+
+<h1 class="govuk-heading-l">Get support with your application</h1>
+
+<h3 class ="govuk-heading-m">Contact us</h3>
+<p>You can contact us using the methods below</p>
+
+
+<h2 class="govuk-heading-l">Telephone</h2>
+<ul class="govuk-list govuk-list--bullet">
+    <li>01217893456</li>
+  </ul>
+
+<h2 class="govuk-heading-l">Email</h2>
+<ul class ="govuk-list govuk-list--bullet">
+    <li>evgrantsupport@gov.com</li>
+</ul>
+<div class="govuk-inset-text">
+    We aim to respond to emails within 48 hours
+</div>
+
+<div>
+ <h2 class="govuk-heading-l">Chat</h2>
+ <p class="govuk-body govuk-!-margin-bottom-1"> You can also speak to a member of the team using our live chat service.</p>
+ <p class="govuk-body govuk-!-margin-bottom-1">In addition to staff we also use AI chatbots</p>
+ <p class="govuk-body">Opening times: 9am - 5pm</p>
+ <ul class ="govuk-list govuk-list--bullet">
+  <li>
+    <a href ="">EV support chat</a>
+  </li>
+</ul>
+</div>
+
+
+
+
+{% endblock %}
