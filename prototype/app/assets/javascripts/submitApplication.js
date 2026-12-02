@@ -9,16 +9,12 @@ if (form){
     })
 
     form.addEventListener('submit', event =>{
-        event.preventDefault()
-
         const isBlank = !confirmation.checked
         confirmationError.hidden = !isBlank
 
         if (isBlank){
+            event.preventDefault()
             confirmation.focus()
-            return
         }
-
-        window.location.href = '/application-portal/dashboard'
     })
 }

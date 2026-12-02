@@ -35,6 +35,23 @@ router.post('/EligibilityCheck/check-result', (req, res) => {
 
 
 
+router.post('/Application/submit', (req, res) => {
+  if (req.body.confirmDetails !== 'confirmed') {
+    return res.redirect('/Application/applicationSummary')
+  }
+
+  Object.assign(req.session.data, {
+    selectedInstaller: '',
+    installerCode: '',
+    generatedInstallerCode: '',
+    installerChosen: false,
+    installationAgreements: [],
+    installationConfirmed: false
+  })
+
+  return res.redirect('/application-portal/dashboard')
+})
+
 router.post('/application-portal/choose-installer', (req, res) => {
   const installer = (req.body.selectedInstaller || '').trim()
 

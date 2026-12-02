@@ -23,7 +23,11 @@ loginForm.addEventListener('submit', function(event) {
     passError.hidden = !passIsBlank
 
     
-    const account = accounts.find(account => 
+    const savedAccounts = loginForm.hasAttribute('data-allow-demo-sign-up')
+        ? JSON.parse(localStorage.getItem('demoApplicantAccounts') || '[]')
+        : []
+
+    const account = [...accounts, ...savedAccounts].find(account =>
         account.email.toLowerCase() === email.value.trim().toLowerCase() &&
         account.password === password.value)
 

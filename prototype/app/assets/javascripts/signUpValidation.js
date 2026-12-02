@@ -33,6 +33,12 @@ signUpForm.addEventListener('submit', (event) =>{
 
 
   if (!hasErrors){
+    const savedAccounts = JSON.parse(localStorage.getItem('demoApplicantAccounts') || '[]')
+    const updatedAccounts = savedAccounts.filter(account =>
+      account.email.toLowerCase() !== emailValue.toLowerCase()
+    )
+    updatedAccounts.push({ email: emailValue, password: password.value })
+    localStorage.setItem('demoApplicantAccounts', JSON.stringify(updatedAccounts))
     localStorage.setItem('demoEmail', emailValue)
     window.location.href='/Application/enterName.html'
   }
