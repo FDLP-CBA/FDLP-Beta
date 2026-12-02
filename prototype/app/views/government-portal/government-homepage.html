@@ -1,0 +1,154 @@
+{% extends "layouts/main.html" %}
+
+{% from "govuk/components/footer/macro.njk" import govukFooter %}
+
+{% set sampleApplications = [
+  {
+    reference: "100010",
+    applicant: "Alex Morgan",
+    address: ["24 Example Street", "Birmingham", "BD3 1EV"],
+    status: "Awaiting Installer Evidence",
+    statusClass: "govuk-tag--blue",
+    action: "",
+    actionUrl: ""
+  },
+  {
+    reference: "100007",
+    applicant: "Ernest von Grant",
+    address: ["42 Kilowatt Lane", "Birmingham", "B12 4EV"],
+    status: "In progress",
+    statusClass: "govuk-tag--blue",
+    action: "Manage Application",
+    actionUrl: "/government/manage-100007"
+  },
+  {
+    reference: "100004",
+    applicant: "Tesla DeCharger",
+    address: ["7 Charging Point Crescent", "Manchester", "M14 6EV"],
+    status: "Completed",
+    statusClass: "govuk-tag--green",
+    action: "",
+    actionUrl: ""
+  },
+  {
+    reference: "100001",
+    applicant: "Steph Current",
+    address: ["30 Three-Point Lane", "Splashford", "Birmingham", "B30 3EV"],
+    status: "In progress",
+    statusClass: "govuk-tag--blue",
+    action: "Manage Application",
+    actionUrl: "/government/manage-100001"
+  }
+] %}
+
+{% set governmentApplications = applications | default(sampleApplications) %}
+
+{% block pageTitle %}
+  Government homepage – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  <div class="government-portal-govuk-header">
+    {{ govukHeader({
+      homepageUrl: "/",
+      productName: serviceName
+    }) }}
+  </div>
+
+  <div class="government-portal-subheader">
+    <div class="govuk-width-container">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-one-half">
+          <p class="government-portal-subheader__service-name">{{ serviceName }}</p>
+        </div>
+        <div class="govuk-grid-column-one-half">
+          <p class="government-portal-subheader__user-type">Government Officer</p>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block containerStart %}
+  <div class="govuk-phase-banner">
+    <p class="govuk-phase-banner__content">
+      <strong class="govuk-tag govuk-phase-banner__content__tag">Alpha</strong>
+      <span class="govuk-phase-banner__text">
+        This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.
+      </span>
+    </p>
+  </div>
+
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">Welcome Back, LeGrant James</h1>
+
+      <p class="govuk-body">Applications for the EV Grant will appear below.</p>
+      <p class="govuk-body">You can view applications, request additional evidence and progress applications in this Portal.</p>
+
+      <div class="govuk-table__container">
+        <table class="govuk-table government-portal-applications-table">
+          <caption class="govuk-visually-hidden">EV Grant applications</caption>
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th scope="col" class="govuk-table__header">Application reference</th>
+              <th scope="col" class="govuk-table__header">Applicant name</th>
+              <th scope="col" class="govuk-table__header">Applicant address</th>
+              <th scope="col" class="govuk-table__header">Status</th>
+              <th scope="col" class="govuk-table__header">Action</th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            {% for application in governmentApplications %}
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header">{{ application.reference }}</th>
+                <td class="govuk-table__cell">{{ application.applicant }}</td>
+                <td class="govuk-table__cell">
+                  {% for addressLine in application.address %}
+                    {{ addressLine }}{% if not loop.last %}<br>{% endif %}
+                  {% endfor %}
+                </td>
+                <td class="govuk-table__cell">
+                  <span class="govuk-task-list__status">
+                    <strong class="govuk-tag {{ application.statusClass }}">{{ application.status }}</strong>
+                  </span>
+                </td>
+                <td class="govuk-table__cell">
+                  {% if application.actionUrl and application.action %}
+                    <a class="govuk-link" href="{{ application.actionUrl }}" aria-label="{{ application.action }} for application {{ application.reference }}">
+                      {{ application.action }}
+                    </a>
+                  {% else %}
+                    <span class="govuk-visually-hidden">No action available</span>
+                    <span aria-hidden="true">—</span>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block govukFooter %}
+  {{ govukFooter({
+    meta: {
+      visuallyHiddenTitle: "Support links"
+    },
+    contentLicence: {
+      html: 'All content is available under the <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>, except where otherwise stated'
+    },
+    copyright: {
+      text: "© Crown copyright"
+    }
+  }) }}
+{% endblock %}

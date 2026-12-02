@@ -1,0 +1,76 @@
+{% extends "layouts/main.html" %}
+
+{% from "govuk/components/footer/macro.njk" import govukFooter %}
+{% from "govuk/components/panel/macro.njk" import govukPanel %}
+
+{% block pageTitle %}
+  Evidence submitted – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/installer-portal/installer-homepage"
+  }) }}
+
+  <div class="installer-portal-subheader">
+    <div class="govuk-width-container">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-one-half">
+          <p class="installer-portal-subheader__service-name">{{ serviceName }}</p>
+        </div>
+        <div class="govuk-grid-column-one-half">
+          <p class="installer-portal-subheader__user-type">Installer</p>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block containerStart %}
+  <div class="govuk-phase-banner">
+    <p class="govuk-phase-banner__content">
+      <strong class="govuk-tag govuk-phase-banner__content__tag">Beta</strong>
+      <span class="govuk-phase-banner__text">
+        This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.
+      </span>
+    </p>
+  </div>
+
+  {{ govukBackLink({
+    text: "Back",
+    href: "/installer-portal/upload-evidence?application=98393749FDL-PCBA"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {{ govukPanel({
+        titleText: "Evidence submitted",
+        html: "Application 98393749FDLPCBA<br>Progressed to Government Approval"
+      }) }}
+
+      <p class="govuk-body">The Applicant and Government will be updated with the progress</p>
+
+      <p class="govuk-body govuk-!-margin-top-6">
+        <a class="govuk-link" href="/installer-portal/installer-homepage">Return to Homepage</a>
+      </p>
+    </div>
+  </div>
+{% endblock %}
+
+{% block govukFooter %}
+  {{ govukFooter({
+    meta: {
+      visuallyHiddenTitle: "Support links"
+    },
+    contentLicence: {
+      html: 'All content is available under the <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>, except where otherwise stated'
+    },
+    copyright: {
+      text: "© Crown copyright"
+    }
+  }) }}
+{% endblock %}

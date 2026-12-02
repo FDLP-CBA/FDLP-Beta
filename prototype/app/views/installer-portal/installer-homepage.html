@@ -1,0 +1,159 @@
+{% extends "layouts/main.html" %}
+
+{% from "govuk/components/footer/macro.njk" import govukFooter %}
+
+{% set sampleApplications = [
+  {
+    reference: "98393749FDL PCBA",
+    applicant: "Alex Morgan",
+    address: ["24 Example Street", "Birmingham", "BD3 1EV"],
+    status: "Not started",
+    statusClass: "govuk-tag--grey",
+    nextStep: "Upload evidence",
+    nextStepUrl: "/installer-portal/upload-evidence?application=98393749FDL-PCBA"
+  },
+  {
+    reference: "12345678FDL PCBA",
+    applicant: "Ernest von Grant",
+    address: ["42 Kilowatt Lane", "Birmingham", "B12 4EV"],
+    status: "In progress",
+    statusClass: "govuk-tag--blue",
+    nextStep: "",
+    nextStepUrl: ""
+  },
+  {
+    reference: "00000007FDL PCBA",
+    applicant: "Tesla DeCharger",
+    address: ["7 Charging Point Crescent", "Manchester", "M14 6EV"],
+    status: "Completed",
+    statusClass: "govuk-tag--green",
+    nextStep: "",
+    nextStepUrl: ""
+  }
+] %}
+
+{% set installerApplications = applications | default(sampleApplications) %}
+
+{% block pageTitle %}
+  Installer homepage – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {% from "govuk/components/button/macro.njk" import govukButton %}
+
+  <div class="installer-portal-govuk-header">
+    {{ govukHeader({
+      homepageUrl: "/",
+      productName: serviceName
+    }) }}
+
+    {{ govukButton({
+      text: "Sign out",
+      href: "/Sign-In/SignInCentral",
+      id: "installer-sign-out",
+      classes: "govuk-button--secondary installer-homepage-sign-out"
+    }) }}
+  </div>
+
+  <div class="installer-portal-subheader">
+    <div class="govuk-width-container">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-one-half">
+          <p class="installer-portal-subheader__service-name">{{ serviceName }}</p>
+        </div>
+        <div class="govuk-grid-column-one-half">
+          <p class="installer-portal-subheader__user-type">Installer</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/public/javascripts/installerSignOut.js" defer></script>
+{% endblock %}
+
+{% block containerStart %}
+  <div class="govuk-phase-banner">
+    <p class="govuk-phase-banner__content">
+      <strong class="govuk-tag govuk-phase-banner__content__tag">Beta</strong>
+      <span class="govuk-phase-banner__text">
+        This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.
+      </span>
+    </p>
+  </div>
+
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <h1 class="govuk-heading-l">Welcome Back, EWe Ltd</h1>
+
+      <p class="govuk-body">
+        Installations will appear below when an Applicant links their Unique Installation Code to you through the Applicant Portal.
+      </p>
+      <p class="govuk-body">You can upload installation evidence through this Portal.</p>
+
+      <div class="govuk-table__container">
+        <table class="govuk-table installer-portal-applications-table">
+          <caption class="govuk-visually-hidden">Applications linked to your installer account</caption>
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th scope="col" class="govuk-table__header">Application reference</th>
+              <th scope="col" class="govuk-table__header">Applicant name</th>
+              <th scope="col" class="govuk-table__header">Applicant address</th>
+              <th scope="col" class="govuk-table__header">Status</th>
+              <th scope="col" class="govuk-table__header">Next step</th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            {% for application in installerApplications %}
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header">
+                  {{ application.reference }}
+                </th>
+                <td class="govuk-table__cell">{{ application.applicant }}</td>
+                <td class="govuk-table__cell">
+                  {% for addressLine in application.address %}
+                    {{ addressLine }}{% if not loop.last %}<br>{% endif %}
+                  {% endfor %}
+                </td>
+                <td class="govuk-table__cell">
+                  <span class="govuk-task-list__status">
+                    <strong class="govuk-tag {{ application.statusClass }}">{{ application.status }}</strong>
+                  </span>
+                </td>
+                <td class="govuk-table__cell">
+                  {% if application.nextStepUrl and application.nextStep %}
+                    <a class="govuk-link" href="{{ application.nextStepUrl }}" aria-label="{{ application.nextStep }} for application {{ application.reference }}">
+                      {{ application.nextStep }}
+                    </a>
+                  {% else %}
+                    <span class="govuk-visually-hidden">No action required</span>
+                    <span aria-hidden="true">—</span>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block govukFooter %}
+  {{ govukFooter({
+    meta: {
+      visuallyHiddenTitle: "Support links"
+    },
+    contentLicence: {
+      html: 'All content is available under the <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>, except where otherwise stated'
+    },
+    copyright: {
+      text: "© Crown copyright"
+    }
+  }) }}
+{% endblock %}

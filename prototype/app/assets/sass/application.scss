@@ -10,6 +10,109 @@
   display: none !important;
 }
 
+.installer-portal-subheader {
+  background-color: #f3f2f1;
+  padding: 8px 0;
+}
+
+.installer-portal-subheader__service-name,
+.installer-portal-subheader__user-type {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.installer-portal-subheader__service-name {
+  font-weight: 700;
+}
+
+.installer-portal-subheader__user-type {
+  color: #505a5f;
+  text-align: right;
+}
+
+.installer-portal-govuk-header {
+  position: relative;
+}
+
+.installer-homepage-sign-out {
+  position: absolute;
+  top: 50%;
+  right: max(15px, calc((100vw - 960px) / 2));
+  transform: translateY(-50%);
+  margin-bottom: 0;
+}
+
+@media (max-width: 40.0525em) {
+  .installer-homepage-sign-out {
+    right: 8px;
+    padding: 5px 8px;
+    font-size: 14px;
+  }
+}
+
+.installer-portal-applications-table {
+  font-size: 16px;
+}
+
+.installer-portal-applications-table .govuk-table__header,
+.installer-portal-applications-table .govuk-table__cell {
+  vertical-align: top;
+}
+
+.installer-portal-applications-table .govuk-task-list__status {
+  display: inline-block;
+}
+
+.government-portal-subheader {
+  background-color: #f3f2f1;
+  padding: 8px 0;
+}
+
+.government-portal-subheader__service-name,
+.government-portal-subheader__user-type {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.government-portal-subheader__service-name {
+  font-weight: 700;
+}
+
+.government-portal-subheader__user-type {
+  color: #505a5f;
+  text-align: right;
+}
+
+.government-portal-applications-table {
+  font-size: 16px;
+}
+
+.government-portal-applications-table .govuk-table__header,
+.government-portal-applications-table .govuk-table__cell {
+  vertical-align: top;
+}
+
+.government-portal-applications-table .govuk-task-list__status {
+  display: inline-block;
+}
+
+.installer-evidence-submit {
+  min-width: 240px;
+}
+
+.installer-evidence-remove {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+#upload-error-summary[hidden] {
+  display: none !important;
+}
 .app-portal-top-row {
   display: flex;
   align-items: center;

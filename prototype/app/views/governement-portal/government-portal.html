@@ -1,0 +1,198 @@
+
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Government Portal Homepage - EV Grant Service
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "EV Grant Service",
+    serviceUrl: "/government-portal"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+
+  <div class="govuk-width-container">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        <p class="govuk-body-s govuk-!-margin-top-2">
+          <strong>EV Grant Service</strong>
+        </p>
+      </div>
+      <div class="govuk-grid-column-one-third">
+        <p class="govuk-body-s govuk-!-text-align-right govuk-!-margin-top-2">
+          Government Officer
+        </p>
+      </div>
+    </div>
+  </div>
+
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Alpha"
+    },
+    html: 'This is a new service – your
+    <a class="govuk-link" href="#">feedback</a>
+    will help us to improve it.'
+  }) }}
+
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:history.back()"
+  }) }}
+
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">
+      Welcome Back, LeGrant James
+    </h1>
+
+    <p class="govuk-body">
+      Applications for the EV Grant will appear below.
+    </p>
+
+    <p class="govuk-body">
+      You can view applications, request additional evidence
+      and progress applications in this Portal.
+    </p>
+
+    <table class="govuk-table">
+
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+
+          <th scope="col" class="govuk-table__header">
+            <span class="govuk-visually-hidden">
+              Application Reference
+            </span>
+          </th>
+
+          <th scope="col" class="govuk-table__header">
+            Applicant Name
+          </th>
+
+          <th scope="col" class="govuk-table__header">
+            Applicant Address
+          </th>
+
+          <th scope="col" class="govuk-table__header">
+            Status
+          </th>
+
+        </tr>
+      </thead>
+
+      <tbody class="govuk-table__body">
+
+        <!-- Application 100010 -->
+        <tr class="govuk-table__row">
+
+          <th scope="row" class="govuk-table__header">
+            100010
+          </th>
+
+          <td class="govuk-table__cell">
+            Alex Morgan
+          </td>
+
+          <td class="govuk-table__cell">
+            24 Example Street,<br>
+            Birmingham,<br>
+            BD3 1EV
+          </td>
+
+          <td class="govuk-table__cell">
+            Awaiting Installer Evidence
+          </td>
+
+        </tr>
+
+        <!-- Application 100007 -->
+        <tr class="govuk-table__row">
+
+          <th scope="row" class="govuk-table__header">
+            100007
+          </th>
+
+          <td class="govuk-table__cell">
+            Ernest von Grant
+          </td>
+
+          <td class="govuk-table__cell">
+            42 Kilowatt Lane,<br>
+            Birmingham,<br>
+            B12 4EV
+          </td>
+
+          <td class="govuk-table__cell">
+            <a class="govuk-link" href="/government/manage-100007">
+              Manage Application
+            </a>
+          </td>
+
+        </tr>
+
+        <!-- Application 100004 -->
+        <tr class="govuk-table__row">
+
+          <th scope="row" class="govuk-table__header">
+            100004
+          </th>
+
+          <td class="govuk-table__cell">
+            Tesla DeCharger
+          </td>
+
+          <td class="govuk-table__cell">
+            7 Charging Point Crescent,<br>
+            Manchester,<br>
+            M14 6EV
+          </td>
+
+          <td class="govuk-table__cell">
+            Completed
+          </td>
+
+        </tr>
+
+        <!-- Application 100001 -->
+        <tr class="govuk-table__row">
+
+          <th scope="row" class="govuk-table__header">
+            100001
+          </th>
+
+          <td class="govuk-table__cell">
+            Steph Current
+          </td>
+
+          <td class="govuk-table__cell">
+            30 Three-Point Lane,<br>
+            Splashford,<br>
+            Birmingham,<br>
+            B30 3EV
+          </td>
+
+          <td class="govuk-table__cell">
+            <a class="govuk-link" href="/government/manage-100001">
+              Manage Application
+            </a>
+          </td>
+
+        </tr>
+
+      </tbody>
+    </table>
+
+  </div>
+</div>
+
+{% endblock %}

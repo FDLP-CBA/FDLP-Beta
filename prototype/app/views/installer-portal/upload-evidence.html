@@ -1,0 +1,147 @@
+{% extends "layouts/main.html" %}
+
+{% from "govuk/components/footer/macro.njk" import govukFooter %}
+
+{% block pageTitle %}
+  Upload installation evidence – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/installer-portal/installer-homepage"
+  }) }}
+
+  <div class="installer-portal-subheader">
+    <div class="govuk-width-container">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-one-half">
+          <p class="installer-portal-subheader__service-name">{{ serviceName }}</p>
+        </div>
+        <div class="govuk-grid-column-one-half">
+          <p class="installer-portal-subheader__user-type">Installer</p>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block containerStart %}
+  <div class="govuk-phase-banner">
+    <p class="govuk-phase-banner__content">
+      <strong class="govuk-tag govuk-phase-banner__content__tag">Beta</strong>
+      <span class="govuk-phase-banner__text">
+        This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.
+      </span>
+    </p>
+  </div>
+
+  {{ govukBackLink({
+    text: "Back",
+    href: "/installer-portal/installer-homepage"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  {% from "govuk/components/file-upload/macro.njk" import govukFileUpload %}
+  {% from "govuk/components/button/macro.njk" import govukButton %}
+  {% from "govuk/components/tag/macro.njk" import govukTag %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">Upload Installation Evidence</h1>
+
+      <p class="govuk-body">
+        Application reference: <strong>98393749FDL PCBA</strong>
+      </p>
+
+      <p class="govuk-body">
+        {{ govukTag({ text: "Evidence required", classes: "govuk-tag--yellow" }) }}
+      </p>
+
+      <p class="govuk-body">
+        Send photographs that show the on-street parking you intend to use. Staff will use these to assess your parking evidence.
+      </p>
+
+      <h2 class="govuk-heading-m">Required Evidence</h2>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>Photograph showing the charger installed at the property</li>
+        <li>Photograph showing street parking remains unobstructed after installation</li>
+        <li>Invoice for the installation outlining the address and cost</li>
+      </ul>
+
+      <h2 class="govuk-heading-m">What an example set should show</h2>
+      <p class="govuk-body">
+        A wider view should show the property, the parking area and the charger together. A closer view should show the charger and the parking area.
+      </p>
+      <p class="govuk-body">If one photograph cannot show the full context, include another view.</p>
+      <p class="govuk-body">
+        Ensure photographs are clear and are without distortion or blur which could impact our ability to review this evidence.
+      </p>
+
+      <div id="upload-error-summary" class="govuk-error-summary" role="alert" aria-labelledby="upload-error-title" tabindex="-1" hidden>
+        <h2 class="govuk-error-summary__title" id="upload-error-title">There is a problem</h2>
+        <div class="govuk-error-summary__body">
+          <ul class="govuk-list govuk-error-summary__list">
+            <li><a class="govuk-link" id="upload-error-link" href="#installation-evidence"></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <form id="installation-evidence-form" method="post" enctype="multipart/form-data">
+        {{ govukFileUpload({
+          id: "installation-evidence",
+          name: "installationEvidence",
+          describedBy: "installation-evidence-error",
+          label: {
+            text: "Installation Evidence",
+            classes: "govuk-label--m"
+          },
+          hint: {
+            text: "Accepted file types: JPEG, PNG or PDF."
+          },
+          formGroup: {
+            afterInput: {
+              html: '<p id="installation-evidence-error" class="govuk-error-message" hidden><span class="govuk-visually-hidden">Error:</span> <span id="installation-evidence-error-text"></span></p>'
+            }
+          },
+          attributes: {
+            accept: ".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf",
+            required: true
+          }
+        }) }}
+
+        <p id="selected-evidence-file" class="govuk-body installer-evidence-selected-file" aria-live="polite" hidden>
+          <span id="selected-evidence-file-name"></span>
+          <button type="button" id="remove-evidence-file" class="govuk-link installer-evidence-remove" aria-label="Remove selected file" hidden>Remove</button>
+        </p>
+
+        <p class="govuk-body">If government staff need more information, we will contact you via this portal.</p>
+
+        {{ govukButton({
+          text: "Submit Installation Evidence",
+          isStartButton: true,
+          classes: "installer-evidence-submit"
+        }) }}
+      </form>
+
+    </div>
+  </div>
+
+  <script src="/public/javascripts/installerEvidenceUpload.js" defer></script>
+{% endblock %}
+
+{% block govukFooter %}
+  {{ govukFooter({
+    meta: {
+      visuallyHiddenTitle: "Support links"
+    },
+    contentLicence: {
+      html: 'All content is available under the <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>, except where otherwise stated'
+    },
+    copyright: {
+      text: "© Crown copyright"
+    }
+  }) }}
+{% endblock %}
