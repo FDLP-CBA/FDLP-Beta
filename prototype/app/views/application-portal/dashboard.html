@@ -60,11 +60,19 @@
       Next Steps:
     </h2>
 
-    {% if data['installerChosen'] %}
-      <p> Your chosen installer will contact you shortly to confirm the details of your installation. </p>
-    {% else %}
-      <p> Continue to installer selection.</p>
-    {% endif %}
+      {% if data['installationConfirmed'] %}
+
+        <p>Your installation details have been confirmed.</p>
+
+      {% elif data['installerChosen'] %}
+
+        <p>Your chosen installer will contact you shortly to confirm the details of your installation.</p>
+
+      {% else %}
+
+        <p>Continue to installer selection.</p>
+
+      {% endif %}
 
     <ul class="govuk-task-list">
 
