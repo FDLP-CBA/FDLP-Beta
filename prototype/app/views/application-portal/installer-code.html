@@ -25,6 +25,18 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
+      {% if installerCodeError %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: [
+            {
+              text: installerCodeError,
+              href: "#installerCode"
+            }
+          ]
+        }) }}
+      {% endif %}
+
       <h1 class="govuk-heading-xl">{{ serviceName }}</h1>
 
       <h2 class="govuk-heading-l">
@@ -36,12 +48,42 @@
         <strong>{{ data['selectedInstaller'] }}</strong>.
       </p>
 
-      <p class="govuk-body">
-        We have sent you an email containing your unique code.
-        <a class="govuk-link" href="#">Didn't receive an email?</a>
-      </p>
+      
 
-      <form action="/application-portal/installer-code" method="post">
+      {% if data['generatedInstallerCode'] %}
+        <div class="govuk-inset-text">
+          <p class="govuk-body">
+            Your installer code is
+            <strong id="generated-installer-code">{{ data['generatedInstallerCode'] }}</strong>
+          </p>
+          <button type="button" id="copy-installer-code"
+                  class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0">
+            Copy code
+          </button>
+          <span id="copy-installer-code-status" class="govuk-body" role="status"></span>
+        </div>
+
+        <script>
+          document.getElementById('copy-installer-code').addEventListener('click', async () => {
+            const code = document.getElementById('generated-installer-code').textContent.trim()
+            const status = document.getElementById('copy-installer-code-status')
+
+            try {
+              await navigator.clipboard.writeText(code)
+              status.textContent = 'Code copied.'
+            } catch {
+              status.textContent = 'Could not copy the code. Select and copy it manually.'
+            }
+          })
+        </script>
+      {% endif %}
+
+      {% set codeError = false %}
+      {% if installerCodeError %}
+        {% set codeError = { text: installerCodeError } %}
+      {% endif %}
+
+      <form action="/application-portal/installer-code" method="post" novalidate>
         {{ govukInput({
           label: {
             text: "Installer code"
@@ -50,6 +92,7 @@
           name: "installerCode",
           value: data['installerCode'],
           classes: "govuk-input--width-20",
+          errorMessage: codeError,
           attributes: {
             required: true
           }

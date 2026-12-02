@@ -14,17 +14,30 @@
     for (const input of requiredInputs) {
       
       const value = input.value.trim()
-      const hasError = value === '' ||
-        (input.id === 'vehicle-registration' && validateNumberPlate(value) === false)
+      const isBlank = value ===''
+      const isVehicleReg = input.id === 'vehicle-registration'
+      const isInvalid = isVehicleReg && !isBlank && !validateNumberPlate(value)
+      const hasError = isBlank || isInvalid
+      
+      const missingError = document.getElementById(`${input.id}-error`)
+      const invalidError = isVehicleReg
+        ? document.getElementById('vehicle-invalid-registration-error')
+        : null
+      const error = isInvalid ? invalidError : missingError
 
-      
-      const error = document.getElementById(`${input.id}-error`)
-      
       const descriptions = new Set(
         (input.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean)
-      )
+        )
 
-      error.hidden = !hasError
+      missingError.hidden = !isBlank
+      descriptions.delete(missingError.id)
+
+      if (invalidError) {
+        invalidError.hidden = !isInvalid
+        descriptions.delete(invalidError.id)
+        }
+
+
       input.classList.toggle('govuk-input--error', hasError)
       input.closest('.govuk-form-group').classList.toggle('govuk-form-group--error', hasError)
 
