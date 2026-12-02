@@ -38,10 +38,22 @@
 {% endblock %}
 
 {% block content %}
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+
+{{ govukNotificationBanner({
+  titleText: "Notification",
+  titleId: "signed-out-banner-title",
+  text: "You have signed out",
+  classes: "sign-in-central-signed-out-banner",
+  attributes: {
+    id: "signed-out-banner",
+    hidden: true
+  }
+}) }}
 
 <a href = "javascript:history.back()" class = "govuk-back-link">Back</a>
 
-<h1 class = "govuk-heading-m">EV Grant Service</h1>
+<h1 class="govuk-heading-m">EV Grant Service</h1>
 
 
 <div>
@@ -98,6 +110,7 @@
 
 </div>
 
+<script src="/public/javascripts/signInCentral.js" defer></script>
 
 
 {% endblock %}

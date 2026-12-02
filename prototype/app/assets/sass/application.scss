@@ -31,24 +31,14 @@
   text-align: right;
 }
 
-.installer-portal-govuk-header {
-  position: relative;
+.portal-homepage-account-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 8px;
 }
 
-.installer-homepage-sign-out {
-  position: absolute;
-  top: 50%;
-  right: max(15px, calc((100vw - 960px) / 2));
-  transform: translateY(-50%);
+.portal-homepage-sign-out {
   margin-bottom: 0;
-}
-
-@media (max-width: 40.0525em) {
-  .installer-homepage-sign-out {
-    right: 8px;
-    padding: 5px 8px;
-    font-size: 14px;
-  }
 }
 
 .installer-portal-applications-table {
@@ -98,21 +88,89 @@
   display: inline-block;
 }
 
+.government-evidence-photo-grid {
+  margin-bottom: 24px;
+}
+
+.government-evidence-photo {
+  margin: 0 0 16px;
+}
+
+.government-evidence-photo img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.government-evidence-photo figcaption {
+  padding-top: 8px;
+}
+
+.government-evidence-photo figcaption .govuk-heading-s,
+.government-evidence-photo figcaption .govuk-body-s {
+  margin-bottom: 4px;
+}
+
+@media (max-width: 40.0525em) {
+  .government-evidence-photo img {
+    height: auto;
+  }
+}
+
 .installer-evidence-submit {
   min-width: 240px;
 }
 
+.installer-evidence-file-list[hidden] {
+  display: none !important;
+}
+
+.installer-evidence-file {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid #b1b4b6;
+}
+
+.installer-evidence-file__name {
+  overflow-wrap: anywhere;
+}
+
 .installer-evidence-remove {
-  border: 0;
-  padding: 0;
-  background: transparent;
-  font: inherit;
-  cursor: pointer;
+  flex: 0 0 auto;
+  margin-bottom: 0;
+}
+
+@media (max-width: 40.0525em) {
+  .installer-evidence-file {
+    align-items: flex-start;
+  }
 }
 
 #upload-error-summary[hidden] {
   display: none !important;
 }
+
+.sign-in-central-signed-out-banner[hidden] {
+  display: none !important;
+}
+
+.sign-in-central-signed-out-banner {
+  border-color: #0b0c0c;
+}
+
+.sign-in-central-signed-out-banner .govuk-notification-banner__header {
+  background-color: #0b0c0c;
+  border-color: #0b0c0c;
+}
+
+.sign-in-central-signed-out-banner .govuk-notification-banner__heading {
+  color: #0b0c0c;
+}
+
 .app-portal-top-row {
   display: flex;
   align-items: center;

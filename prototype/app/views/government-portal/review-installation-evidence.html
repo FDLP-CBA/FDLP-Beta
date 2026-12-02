@@ -1,0 +1,115 @@
+{% extends "layouts/main.html" %}
+
+{% from "govuk/components/footer/macro.njk" import govukFooter %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% block pageTitle %}
+Review installation evidence – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+{{ govukHeader({ homepageUrl: "/", productName: serviceName }) }}
+<div class="government-portal-subheader">
+  <div class="govuk-width-container">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-one-half">
+        <p class="government-portal-subheader__service-name">{{ serviceName }}</p>
+      </div>
+      <div class="govuk-grid-column-one-half">
+        <p class="government-portal-subheader__user-type">Government Officer</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block containerStart %}
+<div class="govuk-phase-banner">
+  <p class="govuk-phase-banner__content">
+    <strong class="govuk-tag govuk-phase-banner__content__tag">Beta</strong>
+    <span class="govuk-phase-banner__text">This is a new service – your <a class="govuk-link" href="#">feedback</a> will
+      help us to improve it.</span>
+  </p>
+</div>
+
+{{ govukBackLink({ text: "Back", href: "/government-portal/government-homepage" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">Review installation evidence</h1>
+    <p class="govuk-caption-m">Ernest von Grant · Application 100007</p>
+    <p class="govuk-body">Review the installer’s photographs before progressing this application to finance.</p>
+
+    <dl class="govuk-summary-list govuk-!-margin-bottom-6">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Applicant</dt>
+        <dd class="govuk-summary-list__value">Ernest von Grant</dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Installation address</dt>
+        <dd class="govuk-summary-list__value">42 Kilowatt Lane, Birmingham, B12 4EV</dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Status</dt>
+        <dd class="govuk-summary-list__value">Installer evidence ready for review</dd>
+      </div>
+    </dl>
+
+    <h2 class="govuk-heading-m">Installation photographs</h2>
+    <p class="govuk-body">Check that the charger is installed at the property and the pavement remains unobstructed.</p>
+
+    <div class="govuk-grid-row government-evidence-photo-grid">
+      <figure class="govuk-grid-column-one-half government-evidence-photo">
+        <img
+          src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+          alt="Example photograph showing an electric vehicle charging point installed at a property">
+        <figcaption>
+          <h3 class="govuk-heading-s">Installed charger</h3>
+          <p class="govuk-body-s">A close view of the charger installed on the property.</p>
+        </figcaption>
+      </figure>
+      <figure class="govuk-grid-column-one-half government-evidence-photo">
+        <img
+          src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+          alt="Example photograph showing a property and its parking area">
+        <figcaption>
+          <h3 class="govuk-heading-s">Property and parking area</h3>
+          <p class="govuk-body-s">A wider view showing the property, pavement and parking area.</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <hr class="govuk-section-break govuk-section-break--visible govuk-!-margin-top-4 govuk-!-margin-bottom-4">
+    <h2 class="govuk-heading-m">Next step</h2>
+    <p class="govuk-body">If the evidence is sufficient, progress the application to finance. Otherwise, request more
+      information from the installer.</p>
+
+    <div class="govuk-button-group">
+      {{ govukButton({
+      text: "Progress to finance",
+      id: "progress-to-finance",
+      attributes: { "data-application-reference": "100007" }
+      }) }}
+      {{ govukButton({
+      text: "Request more information",
+      href: "/government-portal/request-additional-evidence?application=100007",
+      classes: "govuk-button--secondary"
+      }) }}
+    </div>
+  </div>
+</div>
+
+<script src="/public/javascripts/governmentApplicationWorkflow.js" defer></script>
+{% endblock %}
+
+{% block govukFooter %}
+{{ govukFooter({
+meta: { visuallyHiddenTitle: "Support links" },
+contentLicence: { html: 'All content is available under the <a class="govuk-footer__link"
+  href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government
+  Licence v3.0</a>, except where otherwise stated' },
+copyright: { text: "© Crown copyright" }
+}) }}
+{% endblock %}

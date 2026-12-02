@@ -5,6 +5,17 @@
 {% endblock %}
 
 {% block containerStart %}
+    {% from "govuk/components/button/macro.njk" import govukButton %}
+
+    <div class="portal-homepage-account-actions">
+      {{ govukButton({
+        text: "Sign out",
+        href: "/Sign-In/SignInCentral",
+        id: "portal-sign-out",
+        classes: "govuk-button--secondary portal-homepage-sign-out"
+      }) }}
+    </div>
+
     <div class="govuk-phase-banner govuk-width-container">
       <p class="govuk-phase-banner__content">
         <strong class="govuk-tag govuk-phase-banner__content__tag">
@@ -28,6 +39,7 @@
   </div>
 
   <script src="/public/javascripts/storage.js" defer></script>
+  <script src="/public/javascripts/portalSignOut.js" defer></script>
   {% endblock %}
 {% block content %}
 
